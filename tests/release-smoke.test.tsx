@@ -53,6 +53,7 @@ describe("@pycolors/ui release smoke coverage", () => {
       "DropdownMenuTrigger",
       "EmptyState",
       "Input",
+      "NativeSelect",
       "Pagination",
       "PaginationContent",
       "PaginationEllipsis",
