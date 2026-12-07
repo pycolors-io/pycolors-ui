@@ -1,6 +1,1 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64">
-  <rect width="64" height="64" rx="14" fill="#6A30D4"/>
-  <g transform="translate(32 32) scale(1.9) translate(-12 -12)" color="#FFFFFF">
-    <path d="M3 3H13.5C17.64 3 21 5.69 21 9V10.5L16.5 15H8.5V21H3ZM8.5 6.5V11.5H13.25C14.91 11.5 16 10.5 16 9S14.91 6.5 13.25 6.5Z" transform="translate(0 0)" fill="currentColor" fill-rule="evenodd"/>
-  </g>
-</svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64"><title>PyColors</title><rect width="64" height="64" rx="14.08" fill="#0B0B10"/><g transform="translate(12.8 12.8) scale(0.7999999999999999)"><rect x="2" y="2" width="20" height="20" rx="5" fill="#FFFFFF"/><rect x="26" y="2" width="20" height="20" rx="10" fill="#8B5CF6"/><rect x="2" y="26" width="20" height="20" rx="5" fill="#FFFFFF"/><rect x="26" y="26" width="20" height="20" rx="5" fill="#FFFFFF"/></g></svg>
