@@ -1,6 +1,5 @@
-import { expect } from 'vitest';
-import { axe } from 'vitest-axe';
-import 'vitest-axe/extend-expect';
+import { expect } from "vitest";
+import { axe } from "vitest-axe";
 
 // jsdom never loads the compiled Tailwind stylesheet, so every element
 // renders with browser-default colors — axe's color-contrast rule has no
@@ -9,7 +8,7 @@ import 'vitest-axe/extend-expect';
 // every other axe rule still runs and fails the test on a real violation.
 const AXE_OPTIONS = {
   rules: {
-    'color-contrast': { enabled: false },
+    "color-contrast": { enabled: false },
   },
 } as const;
 
