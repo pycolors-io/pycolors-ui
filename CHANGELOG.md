@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.8.0
+
+### Minor Changes
+
+- ab8fb0b: Add NativeSelect, a themeable native select with form submission, grouped options, keyboard navigation and multiple selection.
+
 ## 1.7.1
 
 ### Patch Changes

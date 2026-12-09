@@ -130,6 +130,7 @@ Starter-grade components focused on real SaaS interfaces:
 - Card
 - Badge
 - Input
+- NativeSelect
 - PasswordInput
 - Alert
 - Dialog

@@ -244,6 +244,33 @@ family("input", {
   ),
 });
 
+family("native-select", {
+  default: example(
+    "NativeSelect",
+    `<label className="grid gap-2">
+  Project status
+  <NativeSelect name="status" defaultValue="all">
+    <option value="all">All statuses</option>
+    <optgroup label="Status">
+      <option value="active">Active</option>
+      <option value="paused">Paused</option>
+    </optgroup>
+  </NativeSelect>
+</label>`,
+  ),
+  multiple: example(
+    "NativeSelect",
+    `<label className="grid gap-2">
+  Project owners
+  <NativeSelect multiple size={3} name="owners" defaultValue={["ada", "sam"]}>
+    <option value="ada">Ada</option>
+    <option value="noa">Noa</option>
+    <option value="sam">Sam</option>
+  </NativeSelect>
+</label>`,
+  ),
+});
+
 family("textarea", {
   default: example(
     "Textarea",
