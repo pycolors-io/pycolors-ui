@@ -82,7 +82,7 @@
     "@pycolors/eslint-config": "^1.0.6",
     "@pycolors/tokens": "workspace:^",
     "@pycolors/typescript-config": "^1.0.0",
-    "@storybook/addon-a11y": "10.6.7",
+    "@storybook/addon-a11y": "11.1.0",
     "@storybook/addon-vitest": "10.6.7",
     "@storybook/react-vite": "10.6.7",
     "@tailwindcss/vite": "^4.3.3",
