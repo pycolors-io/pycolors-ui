@@ -467,6 +467,17 @@ family("dialog", {
   </DialogContent>
 </Dialog>`,
   ),
+  "localized-close": example(
+    dialogNames,
+    `<Dialog>
+  <DialogTrigger asChild><Button lang="fr">Voir le résumé</Button></DialogTrigger>
+  <DialogContent lang="fr" closeLabel="Fermer">
+    <DialogTitle>Résumé du projet</DialogTitle>
+    <DialogDescription>Les modifications sont enregistrées.</DialogDescription>
+  </DialogContent>
+</Dialog>`,
+    { client: true },
+  ),
   "long-content": example(
     dialogNames,
     `<Dialog>
@@ -523,6 +534,17 @@ family("sheet", {
   </SheetContent>
 </Sheet>`,
     { react: "useId", setup: "const id = useId();" },
+  ),
+  "localized-close": example(
+    sheetNames,
+    `<Sheet>
+  <SheetTrigger asChild><Button lang="fr">Voir les détails</Button></SheetTrigger>
+  <SheetContent lang="fr" closeLabel="Fermer">
+    <SheetTitle>Détails du projet</SheetTitle>
+    <SheetDescription>Vous avez accès en lecture seule.</SheetDescription>
+  </SheetContent>
+</Sheet>`,
+    { client: true },
   ),
   sides: example(
     sheetNames,
