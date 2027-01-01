@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.9.1
+
+### Patch Changes
+
+- Update `@radix-ui/react-slot` to `^1.5.4` for components that support `asChild` composition.
+
 ## 1.9.0
 
 ### Minor Changes

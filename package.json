@@ -1,6 +1,6 @@
 {
   "name": "@pycolors/ui",
-  "version": "1.9.0",
+  "version": "1.9.1",
   "description": "Production-ready UI primitives for modern SaaS apps (Radix + Tailwind-friendly).",
   "keywords": [
     "pycolors",
