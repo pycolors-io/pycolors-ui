@@ -101,6 +101,34 @@ export const Default: Story = {
   ),
 };
 
+export const LocalizedClose: Story = {
+  play: async ({ canvasElement, step, globals }) => {
+    if (!globals.runStoryInteractions || !globals.runOverlayInteractions)
+      return;
+    await step("Dismiss the French dialog with Enter and Escape", async () => {
+      await exerciseDialog(
+        canvasElement,
+        "Voir le résumé",
+        "Fermer",
+        "keyboard",
+      );
+    });
+  },
+  render: () => (
+    <Dialog>
+      <DialogTrigger asChild>
+        <Button lang="fr">Voir le résumé</Button>
+      </DialogTrigger>
+      <DialogContent lang="fr" closeLabel="Fermer">
+        <DialogTitle>Résumé du projet</DialogTitle>
+        <DialogDescription>
+          Les modifications sont enregistrées.
+        </DialogDescription>
+      </DialogContent>
+    </Dialog>
+  ),
+};
+
 export const LongContent: Story = {
   play: async ({ canvasElement, step, globals }) => {
     if (globals.runStoryInteractions !== true) return;

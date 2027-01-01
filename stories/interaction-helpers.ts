@@ -5,6 +5,7 @@ export async function exerciseDialog(
   canvas: HTMLElement,
   triggerName: string,
   closeName: string,
+  activation: "click" | "keyboard" = "click",
 ) {
   const trigger = within(canvas).getByRole("button", { name: triggerName });
   const page = within(document.body);
@@ -19,7 +20,12 @@ export async function exerciseDialog(
     name: closeName,
   });
   close.scrollIntoView({ block: "nearest" });
-  await userEvent.click(close);
+  if (activation === "keyboard") {
+    await expect(close).toHaveFocus();
+    await userEvent.keyboard("{Enter}");
+  } else {
+    await userEvent.click(close);
+  }
   await waitFor(() =>
     expect(page.queryByRole("dialog")).not.toBeInTheDocument(),
   );
