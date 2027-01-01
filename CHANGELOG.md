@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.9.0
+
+### Minor Changes
+
+- 0628caf: Set `closeLabel` on `DialogContent` or `SheetContent` to translate the built-in close button for screen readers. Omitting the label or passing a blank string keeps the default “Close”. (#1053)
+
 ## 1.8.0
 
 ### Minor Changes
