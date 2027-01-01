@@ -164,33 +164,6 @@ const preview: Preview = {
         date: /Date$/i,
       },
     },
-    options: {
-      storySort: {
-        order: [
-          "Foundations",
-          ["Overview", ["Default"], "Tokens", ["Default", "*"]],
-          "Components",
-          [
-            "Forms",
-            ["*", ["Default", "*"]],
-            "Feedback",
-            ["*", ["Default", "*"]],
-            "Overlays",
-            ["*", ["Default", "*"]],
-            "Navigation",
-            ["*", ["Default", "*"]],
-            "Data display",
-            ["*", ["Default", "*"]],
-            "Layout",
-            ["*", ["Default", "*"]],
-          ],
-          "Compositions",
-          ["*", ["Default", "*"]],
-          "UI",
-          ["Public component surface"],
-        ],
-      },
-    },
   },
 };
 
