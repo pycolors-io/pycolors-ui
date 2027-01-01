@@ -1,13 +1,11 @@
 import * as React from "react";
+import { createPortal, flushSync } from "react-dom";
 import { addons, types, useStorybookState } from "storybook/manager-api";
-import {
-  Button as ManagerButton,
-  WithTooltip,
-} from "storybook/internal/components";
+import { Button as ManagerButton } from "storybook/internal/components";
 import { create } from "storybook/theming";
 import { nativeColors } from "@pycolors/tokens/native";
 
-// Storybook 10 hardcodes its document-title suffix independently of brandTitle.
+// Storybook hardcodes its document-title suffix independently of brandTitle.
 // Observe only the title node so story navigation keeps its context and branding.
 const titleNode = document.querySelector("title");
 function brandDocumentTitle() {
@@ -28,6 +26,7 @@ function applyBrand() {
   const colors = nativeColors[dark ? "dark" : "light"];
   for (const [name, value] of Object.entries({
     "--pycolors-manager-text": colors.foreground,
+    "--pycolors-manager-surface": colors.card,
     "--pycolors-manager-muted": colors.mutedForeground,
     "--pycolors-manager-accent": colors.primary,
     "--pycolors-manager-border": colors.border,
@@ -78,18 +77,43 @@ function ResourceNavigation({
   docs,
   id,
   onDismiss,
-  onRestoreFocus,
+  trigger,
 }: {
   docs: string;
   id: string;
   onDismiss: () => void;
-  onRestoreFocus: () => void;
+  trigger: React.RefObject<HTMLButtonElement | null>;
 }) {
   const firstLink = React.useRef<HTMLAnchorElement>(null);
   const lastLink = React.useRef<HTMLAnchorElement>(null);
-  React.useEffect(() => {
+  const menu = React.useRef<HTMLElement>(null);
+  React.useLayoutEffect(() => {
+    const nav = menu.current;
+    const button = trigger.current;
+    if (!nav || !button) return;
+    // The native popover keeps the canvas interactive. Storybook 11's modal
+    // popover intercepts the first click into the preview iframe.
+    nav.showPopover();
+    const position = () => {
+      const rect = button.getBoundingClientRect();
+      nav.style.top = `${rect.bottom + 8}px`;
+      const center = rect.left + (rect.width - nav.offsetWidth) / 2;
+      nav.style.left = `${Math.max(16, Math.min(center, innerWidth - nav.offsetWidth - 16))}px`;
+    };
+    const syncVisibility = () => {
+      if (!nav.matches(":popover-open")) onDismiss();
+    };
+    position();
     firstLink.current?.focus();
-  }, []);
+    nav.addEventListener("toggle", syncVisibility);
+    window.addEventListener("resize", position);
+    window.addEventListener("blur", onDismiss);
+    return () => {
+      nav.removeEventListener("toggle", syncVisibility);
+      window.removeEventListener("resize", position);
+      window.removeEventListener("blur", onDismiss);
+    };
+  }, [onDismiss, trigger]);
 
   const resources = [
     {
@@ -116,20 +140,23 @@ function ResourceNavigation({
 
   return (
     <nav
+      ref={menu}
+      popover="auto"
       id={id}
       aria-label="PyColors UI Explorer resources"
       className="pycolors-resource-nav"
       onKeyDown={(event) => {
         if (event.key === "Tab") {
+          event.stopPropagation();
           const leavingBackwards =
             event.shiftKey && event.target === firstLink.current;
           const leavingForwards =
             !event.shiftKey && event.target === lastLink.current;
           if (leavingBackwards || leavingForwards) {
             if (leavingBackwards) event.preventDefault();
-            event.stopPropagation();
-            onDismiss();
-            onRestoreFocus();
+            // Remove the links before Tab advances from the restored trigger.
+            flushSync(onDismiss);
+            trigger.current?.focus();
           }
           return;
         }
@@ -137,7 +164,7 @@ function ResourceNavigation({
         event.preventDefault();
         event.stopPropagation();
         onDismiss();
-        onRestoreFocus();
+        trigger.current?.focus();
       }}
     >
       <p className="pycolors-resource-heading">Explore with PyColors</p>
@@ -184,26 +211,15 @@ function DocumentationLinks() {
   const id = React.useId();
   const trigger = React.useRef<HTMLButtonElement>(null);
   const [open, setOpen] = React.useState(false);
+  const dismiss = React.useCallback(() => setOpen(false), []);
   return (
-    <WithTooltip
-      trigger="click"
-      closeOnOutsideClick
-      placement="bottom"
-      onVisibleChange={setOpen}
-      tooltip={({ onHide }) => (
-        <ResourceNavigation
-          docs={docs}
-          id={id}
-          onDismiss={onHide}
-          onRestoreFocus={() => trigger.current?.focus()}
-        />
-      )}
-    >
+    <>
       <ManagerButton
         ref={trigger}
         variant="ghost"
         ariaLabel="UI Explorer"
         disableAllTooltips
+        onClick={() => setOpen(!open)}
         aria-expanded={open}
         aria-controls={open ? id : undefined}
         className="pycolors-resource-trigger"
@@ -216,7 +232,18 @@ function DocumentationLinks() {
           ⌄
         </span>
       </ManagerButton>
-    </WithTooltip>
+      {/* Keep the links outside the toolbar’s roving tab order. */}
+      {open &&
+        createPortal(
+          <ResourceNavigation
+            docs={docs}
+            id={id}
+            onDismiss={dismiss}
+            trigger={trigger}
+          />,
+          document.body,
+        )}
+    </>
   );
 }
 addons.register("pycolors/resources", () => {

@@ -20,11 +20,48 @@ if (!changelog.includes(`## ${manifest.version}\n`))
 
 const config: StorybookConfig = {
   stories: publicStoryGlobs,
+  storySorts: [
+    {
+      order: [
+        "Foundations",
+        ["Overview", ["Default"], "Tokens", ["Default", "*"]],
+        "Components",
+        [
+          "Forms",
+          ["*", ["Default", "*"]],
+          "Feedback",
+          ["*", ["Default", "*"]],
+          "Overlays",
+          ["*", ["Default", "*"]],
+          "Navigation",
+          ["*", ["Default", "*"]],
+          "Data display",
+          ["*", ["Default", "*"]],
+          "Layout",
+          ["*", ["Default", "*"]],
+        ],
+        "Compositions",
+        ["*", ["Default", "*"]],
+        "UI",
+        ["Public component surface"],
+      ],
+    },
+  ],
   staticDirs: ["./public"],
   addons: ["@storybook/addon-a11y", "@storybook/addon-vitest"],
+  // Storybook 11 applies the addon and preview annotations itself. Append our
+  // quality checks only in the Vitest browser projects.
+  previewAnnotations: (entries = []) =>
+    process.env.VITEST === "true"
+      ? [
+          ...entries,
+          fileURLToPath(new URL("./browser.setup.ts", import.meta.url)),
+        ]
+      : entries,
   core: { disableTelemetry: true, disableProjectJson: true },
   features: {
     componentsManifest: false,
+    docgenServer: false,
     sidebarOnboardingChecklist: false,
   },
   env: () => ({}),

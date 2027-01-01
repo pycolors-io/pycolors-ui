@@ -82,8 +82,15 @@
       min-height: 44px;
     }
   }
-  .pycolors-resource-nav {
+  .pycolors-resource-nav:popover-open {
     display: grid;
+    position: fixed;
+    inset: auto;
+    margin: 0;
+    border: 1px solid var(--pycolors-manager-border);
+    border-radius: 8px;
+    background: var(--pycolors-manager-surface);
+    box-shadow: 0 4px 16px rgb(0 0 0 / 12%);
     gap: 2px;
     box-sizing: border-box;
     width: 288px;

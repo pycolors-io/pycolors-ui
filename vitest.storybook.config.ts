@@ -109,7 +109,6 @@ export default defineConfig({
         provide: {
           qualityCase: { theme, width, height, tokens: expectedTokens(theme) },
         },
-        setupFiles: ["./.storybook/browser.setup.ts"],
         browser: {
           enabled: true,
           headless: true,
