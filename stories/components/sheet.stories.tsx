@@ -76,6 +76,32 @@ export const Default: Story = {
   ),
 };
 
+export const LocalizedClose: Story = {
+  play: async ({ canvasElement, step, globals }) => {
+    if (!globals.runStoryInteractions || !globals.runOverlayInteractions)
+      return;
+    await step("Dismiss the French sheet with Enter and Escape", async () => {
+      await exerciseDialog(
+        canvasElement,
+        "Voir les détails",
+        "Fermer",
+        "keyboard",
+      );
+    });
+  },
+  render: () => (
+    <Sheet>
+      <SheetTrigger asChild>
+        <Button lang="fr">Voir les détails</Button>
+      </SheetTrigger>
+      <SheetContent lang="fr" closeLabel="Fermer">
+        <SheetTitle>Détails du projet</SheetTitle>
+        <SheetDescription>Vous avez accès en lecture seule.</SheetDescription>
+      </SheetContent>
+    </Sheet>
+  ),
+};
+
 export const Sides: Story = {
   play: async ({ canvasElement, step, globals }) => {
     if (globals.runStoryInteractions !== true) return;
